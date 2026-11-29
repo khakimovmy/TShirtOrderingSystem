@@ -1,4 +1,4 @@
 package product;
 
-public class TShirt {
+public abstract class TShirt {
 }
