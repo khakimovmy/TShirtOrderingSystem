@@ -4,7 +4,6 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 public class OrderMenu {
     private Map<String, OrderCommand> options;
@@ -29,8 +28,8 @@ public class OrderMenu {
     }
 
     public void printMenu() {
-        for (String : options) {
-            System.out.println(option.getKey());
+        for (String option : options.keySet()) {
+            System.out.println(option);
         }
 
     }

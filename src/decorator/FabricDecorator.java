@@ -7,7 +7,7 @@ public class FabricDecorator extends TShirtDecorator {
     private String fabricGrade;
     private double extraCost;
 
-    public FabricDecorator (CustomizableItem wrapped, String fabricGrade, double extraCost) {
+    public FabricDecorator(CustomizableItem wrapped, String fabricGrade, double extraCost) {
         super(wrapped);
         this.fabricGrade = fabricGrade;
         this.extraCost = extraCost;
@@ -25,6 +25,6 @@ public class FabricDecorator extends TShirtDecorator {
 
     @Override
     public boolean hasCategory(String category) {
-        return CATEGORY.equalsIgnoreCase(category) || wrapped.hasCategory(category)
+        return CATEGORY.equalsIgnoreCase(category) || wrapped.hasCategory(category);
     }
 }
