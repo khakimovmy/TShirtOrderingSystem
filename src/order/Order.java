@@ -64,10 +64,12 @@ public class Order implements OrderObservable {
     }
 
     public void checkout(Payable paymentMethod) {
-        boolean result = paymentMethod.processPayment(this.getTotal());
-        if (!result) {
-            throw new InsufficientBalanceException(this.getTotal(), paymentMethod.getBalance());
+        try {
+            paymentMethod.processPayment(this.getTotal());
+        } catch (InsufficientBalanceException e) {
+            System.out.println("Checkout failed: " + e.getMessage());
         }
+
     }
 
     @Override

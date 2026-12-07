@@ -1,5 +1,7 @@
 package payment;
 
+import exception.InsufficientBalanceException;
+
 public class BankCardPayment implements  Payable {
     private String maskedNumber;
     private double balance;
@@ -9,15 +11,11 @@ public class BankCardPayment implements  Payable {
         this.balance = balance;
     }
 
-    @Override
-    public double getBalance() {
-        return balance;
-    }
 
     @Override
-    public boolean processPayment(double amount) {
+    public boolean processPayment(double amount) throws InsufficientBalanceException {
         if (amount <= 0 || balance < amount) {
-            return false;
+            throw new InsufficientBalanceException(amount, balance);
         }
         balance -= amount;
         return true;
