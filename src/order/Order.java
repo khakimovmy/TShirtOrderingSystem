@@ -1,4 +1,92 @@
 package order;
 
-public class Order {
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+import enums.OrderStatus;
+import exception.InsufficientBalanceException;
+import observer.OrderObservable;
+import observer.OrderObserver;
+import payment.Payable;
+import product.CustomizableItem;
+
+public class Order implements OrderObservable {
+    private String orderId;
+    private List<CustomizableItem> items;
+    private OrderStatus status;
+    private List<OrderObserver> observers;
+
+    public Order(String orderId) {
+        this.orderId = OrderNumberGenerator.getInstance().nextOrderId();
+        this.items = new ArrayList<>();
+    }
+
+    public void addItem(CustomizableItem item) {
+        Objects.requireNonNull(item);
+        this.items.add(item);
+    }
+
+    public void replaceItem(int index, CustomizableItem item) {
+        Objects.requireNonNull(item);
+        this.items.set(index, item);
+    }
+
+    public void removeItem(int index) {
+        this.items.remove(index);
+    }
+
+    public String getOrderId() {
+        return this.orderId;
+    }
+
+    public List<CustomizableItem> getItems() {
+        return items;
+    }
+
+    public double getTotal() {
+        double total = 0.0;
+        for (CustomizableItem item : items) {
+            total += item.getPriceWithTax();
+        }
+        return total;
+    }
+
+    public OrderStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(OrderStatus newStatus) {
+        Objects.requireNonNull(newStatus);
+        this.status = newStatus;
+        this.notifyObservers("Order status updated to " + status);
+
+    }
+
+    public void checkout(Payable paymentMethod) {
+        boolean result = paymentMethod.processPayment(this.getTotal());
+        if (!result) {
+            throw new InsufficientBalanceException(this.getTotal(), paymentMethod.getBalance());
+        }
+    }
+
+    @Override
+    public void addObserver(OrderObserver observer) {
+        Objects.requireNonNull(observer);
+        this.observers.add(observer);
+    }
+
+    @Override
+    public void removeObserver(OrderObserver observer) {
+        Objects.requireNonNull(observer);
+        this.observers.remove(observer);
+    }
+
+    @Override
+    public void notifyObservers(String message) {
+        for (OrderObserver observer : observers) {
+            observer.onOrderUpdate(this, message);
+        }
+    }
+
 }
