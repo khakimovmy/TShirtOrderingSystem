@@ -20,17 +20,29 @@ public class OrderMenu {
 
     public void select(String key) {
         OrderCommand command = this.options.get(key);
-        if (command != null) {
-            command.execute();
-            this.history.push(command);
+        if (command == null) {
+            return;
         }
-
+        if (!command.execute()) {
+            System.out.println("That action is not possible right now");
+            return;
+        }
+        this.history.push(command);
+        if (command instanceof PlaceOrderCommand) {
+            this.history.clear();
+        }
     }
 
     public void printMenu() {
-        for (String option : options.keySet()) {
-            System.out.println(option);
+        for (Map.Entry<String, OrderCommand> entry : options.entrySet()) {
+            System.out.println(entry.getKey() + ". " + entry.getValue().getDescription());
         }
+    }
 
+    public void undoLast() {
+        if (!this.history.isEmpty()) {
+            OrderCommand command = this.history.pop();
+            command.undo();
+        }
     }
 }

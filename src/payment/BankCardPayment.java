@@ -2,15 +2,14 @@ package payment;
 
 import exception.InsufficientBalanceException;
 
-public class BankCardPayment implements  Payable {
+public class BankCardPayment implements Payable {
     private String maskedNumber;
     private double balance;
 
-    public BankCardPayment(String maskedNumberNumber, double balance) {
-        this.maskedNumber = maskedNumberNumber;
+    public BankCardPayment(String maskedNumber, double balance) {
+        this.maskedNumber = maskedNumber;
         this.balance = balance;
     }
-
 
     @Override
     public boolean processPayment(double amount) throws InsufficientBalanceException {

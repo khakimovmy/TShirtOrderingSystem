@@ -18,22 +18,27 @@ public class Order implements OrderObservable {
     private List<OrderObserver> observers;
 
     public Order(String orderId) {
-        this.orderId = OrderNumberGenerator.getInstance().nextOrderId();
+        this.orderId = Objects.requireNonNull(orderId);
         this.items = new ArrayList<>();
+        this.status = OrderStatus.NEW;
+        this.observers = new ArrayList<>();
     }
 
     public void addItem(CustomizableItem item) {
         Objects.requireNonNull(item);
         this.items.add(item);
+        this.notifyObservers(item.getDescription() + " has been added");
     }
 
     public void replaceItem(int index, CustomizableItem item) {
         Objects.requireNonNull(item);
         this.items.set(index, item);
+        this.notifyObservers("Item updated to " + item.getDescription());
     }
 
     public void removeItem(int index) {
         this.items.remove(index);
+        this.notifyObservers("item has been removed");
     }
 
     public String getOrderId() {
@@ -59,13 +64,13 @@ public class Order implements OrderObservable {
     public void setStatus(OrderStatus newStatus) {
         Objects.requireNonNull(newStatus);
         this.status = newStatus;
-        this.notifyObservers("Order status updated to " + status);
-
+        this.notifyObservers("Order status updated to " + this.status);
     }
 
     public void checkout(Payable paymentMethod) {
         try {
             paymentMethod.processPayment(this.getTotal());
+            this.setStatus(OrderStatus.PAID);
         } catch (InsufficientBalanceException e) {
             System.out.println("Checkout failed: " + e.getMessage());
         }
@@ -87,7 +92,7 @@ public class Order implements OrderObservable {
     @Override
     public void notifyObservers(String message) {
         for (OrderObserver observer : observers) {
-            observer.onOrderUpdate(this, message);
+            observer.onOrderUpdated(this, message);
         }
     }
 

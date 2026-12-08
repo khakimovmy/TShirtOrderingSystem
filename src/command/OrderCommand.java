@@ -1,9 +1,9 @@
 package command;
 
 public interface OrderCommand {
-    void execute();
+    boolean execute();
 
     void undo();
 
-    void getDescription();
+    String getDescription();
 }
