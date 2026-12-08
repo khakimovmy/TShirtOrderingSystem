@@ -1,6 +1,7 @@
 package order;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -37,8 +38,8 @@ public class Order implements OrderObservable {
     }
 
     public void removeItem(int index) {
-        this.items.remove(index);
-        this.notifyObservers("item has been removed");
+        CustomizableItem removed = this.items.remove(index);
+        this.notifyObservers(removed.getDescription() + " has been removed");
     }
 
     public String getOrderId() {
@@ -46,7 +47,7 @@ public class Order implements OrderObservable {
     }
 
     public List<CustomizableItem> getItems() {
-        return items;
+        return Collections.unmodifiableList(items);
     }
 
     public double getTotal() {
@@ -63,6 +64,9 @@ public class Order implements OrderObservable {
 
     public void setStatus(OrderStatus newStatus) {
         Objects.requireNonNull(newStatus);
+        if (this.status == newStatus) {
+            return;
+        }
         this.status = newStatus;
         this.notifyObservers("Order status updated to " + this.status);
     }
@@ -72,7 +76,7 @@ public class Order implements OrderObservable {
             paymentMethod.processPayment(this.getTotal());
             this.setStatus(OrderStatus.PAID);
         } catch (InsufficientBalanceException e) {
-            System.out.println("Checkout failed: " + e.getMessage());
+            System.out.println("Checkout failed. " + e.getMessage());
         }
 
     }

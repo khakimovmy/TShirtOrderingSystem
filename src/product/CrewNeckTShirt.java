@@ -6,7 +6,7 @@ public class CrewNeckTShirt extends TShirt {
     private String collarRibbing;
 
     public CrewNeckTShirt(TShirtSize size, String color, String collarRibbing) {
-        super("Crew Neck T-Shirt", 20.00, size, color);
+        super("Crew Neck T-shirt", 20.00, size, color);
         this.collarRibbing = collarRibbing;
     }
 

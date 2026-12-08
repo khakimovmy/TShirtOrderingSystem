@@ -61,6 +61,6 @@ public class CustomizeItemCommand implements OrderCommand {
 
     @Override
     public String getDescription() {
-        return "Customize the order";
+        return "Add " + decoratorType.toLowerCase() + " to item " + (itemIndex + 1);
     }
 }
